@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f251e">
+<title>Control de Gastos V1 | JD Creative Lab</title>
+<style>
+:root{
+  --bg:#f2f6f4;
+  --panel:#ffffff;
+  --ink:#14221c;
+  --muted:#5f6f67;
+  --line:#dfe8e2;
+  --green:#156947;
+  --green-dark:#0d4730;
+  --green-soft:#e4f3eb;
+  --red:#b83838;
+  --red-soft:#fff0ef;
+  --gold:#c89a3e;
+  --gold-light:#f1d79a;
+  --shadow:0 12px 30px rgba(15,40,28,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* HERO / HEADER */
+header{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(130deg,#0c1e18 0%,#154734 60%,#1c5b42 100%);
+  color:#fff;
+  padding:22px max(18px,calc((100% - 1120px)/2)) 30px;
+}
+.confetti-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.confetti{
+  position:absolute;
+  top:-16px;
+  width:8px;
+  height:14px;
+  border-radius:2px;
+  opacity:.82;
+  animation:fall linear infinite;
+}
+.confetti.ribbon{width:5px;height:20px;border-radius:99px}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg) translateX(0);opacity:0}
+  12%{opacity:.88}
+  85%{opacity:.78}
+  100%{transform:translateY(320px) rotate(540deg) translateX(28px);opacity:0}
+}
+.hero-inner{position:relative;z-index:1}
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand-block{display:flex;flex-direction:column;gap:3px}
+.brand{
+  font-weight:900;
+  letter-spacing:.14em;
+  font-size:13px;
+  color:var(--gold-light);
+  text-transform:uppercase;
+}
+.creator-anim{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:600;
+  color:#e9d6a7;
+  animation:slideLeftToRight 1.8s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes slideLeftToRight{
+  0%{opacity:0;transform:translateX(-70px)}
+  60%{opacity:1;transform:translateX(8px)}
+  100%{opacity:1;transform:translateX(0)}
+}
+.contact-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.contact-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+  transition:background .2s,transform .2s;
+}
+.contact-chip:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.contact-chip.wa{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.45)}
+.contact-chip.wa:hover{background:rgba(37,211,102,.32)}
+.tag{
+  border:1px solid rgba(241,215,154,.45);
+  background:rgba(200,154,62,.14);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--gold-light);
+}
+.hero-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  margin-top:20px;
+}
+.hero-text{max-width:680px}
+.gift-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(241,215,154,.16);
+  border:1px solid rgba(241,215,154,.38);
+  color:var(--gold-light);
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:10px;
+}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.sub{margin:0;color:#d6e7dd;font-size:15px}
+
+/* GIFT BOX ANIMATION */
+.gift-box-wrap{
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+  color:#fff;
+}
+.gift-box{
+  position:relative;
+  width:84px;
+  height:84px;
+  display:grid;
+  place-items:center;
+  animation:giftBounce 2.6s ease-in-out infinite;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));
+}
+.gift-box svg{width:84px;height:84px}
+.gift-lid{transform-origin:42px 28px;animation:lidWiggle 2.6s ease-in-out infinite}
+@keyframes giftBounce{
+  0%,100%{transform:translateY(0) scale(1)}
+  18%{transform:translateY(-8px) scale(1.04)}
+  30%{transform:translateY(0) scale(.98)}
+  42%{transform:translateY(-4px) scale(1.02)}
+  55%{transform:translateY(0) scale(1)}
+}
+@keyframes lidWiggle{
+  0%,100%{transform:rotate(0deg) translateY(0)}
+  18%{transform:rotate(-8deg) translateY(-5px)}
+  28%{transform:rotate(7deg) translateY(-4px)}
+  40%{transform:rotate(-3deg) translateY(-2px)}
+  52%{transform:rotate(0deg) translateY(0)}
+}
+.gift-caption{
+  font-size:11px;
+  font-weight:700;
+  color:var(--gold-light);
+  letter-spacing:.04em;
+  text-align:center;
+}
+
+/* MAIN LAYOUT */
+main{max-width:1120px;margin:22px auto;padding:0 16px 48px}
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px 14px;
+  box-shadow:var(--shadow);
+}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.month{display:flex;align-items:center;gap:7px}
+.month label{margin:0;white-space:nowrap}
+.month input,.month select{width:auto;padding:8px 10px;font-size:13px}
+.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:10px 14px;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  background:var(--green);
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:filter .15s,transform .15s;
+}
+.btn:hover{filter:brightness(.94)}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:#edf3ef;color:#213d30;border:1px solid var(--line)}
+.btn.danger{background:var(--red);color:#fff}
+.btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn.icon-btn{
+  padding:0;
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border-radius:10px;
+  font-size:20px;
+  line-height:1;
+}
+
+input,select{
+  font:inherit;
+  border:1px solid #d4dfd8;
+  border-radius:10px;
+  padding:10px 12px;
+  background:#fff;
+  color:var(--ink);
+  min-width:0;
+  width:100%;
+}
+input:focus,select:focus{outline:2px solid rgba(21,105,71,.25);border-color:var(--green)}
+label{display:block;font-size:12px;font-weight:700;color:#4f5f56;margin:0 0 5px}
+
+/* KPI GRID */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.metric-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.05em}
+.metric{font-size:clamp(20px,2.8vw,27px);font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.metric.income{color:var(--green)}
+.metric.expense{color:var(--red)}
+.metric.balance{color:#1d3b2e}
+
+/* FORM + CHARTS */
+.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.35fr);gap:15px;margin-top:15px}
+.card h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.full{grid-column:1/-1}
+.cat-row{display:flex;gap:6px;align-items:center}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hint-text{font-size:11px;color:var(--muted);margin:12px 0 0}
+
+/* CHARTS */
+.chart-area{display:flex;align-items:center;gap:22px;flex-wrap:wrap;min-height:155px}
+.donut{
+  width:152px;
+  height:152px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex-shrink:0;
+  background:#e8eeea;
+}
+.donut::before{
+  content:"";
+  position:absolute;
+  width:104px;
+  height:104px;
+  background:#fff;
+  border-radius:50%;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.05);
+}
+.donut-center{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  max-width:98px;
+}
+.donut-center strong{font-size:12px;overflow-wrap:anywhere;line-height:1.2}
+.donut-center span{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:2px}
+.donut-legend{display:grid;gap:10px;font-size:13px;color:var(--muted);flex:1;min-width:140px}
+.donut-legend b{display:block;color:var(--ink);font-size:15px}
+.divider-chart{height:1px;background:var(--line);margin:14px 0}
+.mini-title{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px}
+.chart-wrap{
+  height:175px;
+  display:flex;
+  align-items:end;
+  gap:10px;
+  padding:10px 4px 0;
+  border-bottom:1px solid var(--line);
+}
+.bar-group{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:6px;min-width:0}
+.bars{height:135px;width:100%;display:flex;align-items:end;justify-content:center;gap:4px}
+.bar{width:min(30px,42%);border-radius:6px 6px 2px 2px;min-height:2px;transition:height .25s ease}
+.bar.in{background:#2d9568}
+.bar.out{background:#d9625b}
+.bar-label{font-size:11px;color:var(--muted);text-transform:capitalize}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+/* TABLE */
+.table-card{margin-top:15px}
+.table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid #edf2ee;vertical-align:middle}
+td.amount{text-align:right;font-weight:800;white-space:nowrap}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#eef3f0;color:#405549;display:inline-block}
+.pill.in{background:var(--green-soft);color:var(--green-dark)}
+.pill.out{background:var(--red-soft);color:var(--red)}
+.actions{text-align:right;white-space:nowrap}
+
+/* SPONSORS SECTION */
+.sponsors{
+  margin:22px 0 14px;
+  background:linear-gradient(145deg,#10251e 0%,#173e30 100%);
+  color:#fff;
+  border-radius:22px;
+  padding:26px 22px;
+  box-shadow:0 16px 36px rgba(12,35,26,.16);
+}
+.sponsor-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  text-align:center;
+  margin-bottom:6px;
+}
+.sponsor-gift-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:rgba(241,215,154,.16);
+  border:1px solid rgba(241,215,154,.4);
+  font-size:20px;
+}
+.sponsor-title{
+  font-size:13px;
+  letter-spacing:.14em;
+  font-weight:900;
+  color:var(--gold-light);
+  text-transform:uppercase;
+}
+.sponsor-subtitle{
+  text-align:center;
+  color:#cfe0d6;
+  font-size:13px;
+  margin:0 auto 20px;
+  max-width:560px;
+}
+.sponsor-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.sponsor-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  transition:transform .2s,background .2s,border-color .2s;
+}
+.sponsor-card:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.11);
+  border-color:rgba(241,215,154,.5);
+}
+.sponsor-card-badge{
+  display:inline-block;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:3px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.badge-yt{background:rgba(255,68,68,.22);color:#ffb3b3;border:1px solid rgba(255,90,90,.4)}
+.badge-kdv{background:rgba(241,215,154,.2);color:#f5dfa8;border:1px solid rgba(241,215,154,.45)}
+.badge-tech{background:rgba(79,195,247,.2);color:#b8eaff;border:1px solid rgba(79,195,247,.42)}
+.sponsor-card h3{margin:0 0 6px;font-size:17px;color:#fff}
+.sponsor-card p{margin:0;font-size:13px;color:#d6e4dc;line-height:1.45}
+.sponsor-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  text-decoration:none;
+  font-weight:800;
+  font-size:12px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#fff;
+  color:#10251e;
+  transition:filter .15s;
+}
+.sponsor-cta:hover{filter:brightness(.92)}
+.sponsor-url-text{
+  display:block;
+  text-align:center;
+  font-size:10.5px;
+  color:#a8c3b4;
+  text-decoration:none;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+}
+.sponsor-url-text:hover{color:var(--gold-light);text-decoration:underline}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:18px 10px 8px;
+  line-height:1.6;
+}
+.footer strong{color:var(--green-dark)}
+
+/* MODAL CATEGORÍA */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(10,25,18,.55);
+  display:grid;
+  place-items:center;
+  padding:16px;
+  z-index:50;
+}
+.modal-backdrop[hidden]{display:none}
+.modal{
+  background:#fff;
+  border-radius:18px;
+  padding:22px;
+  width:100%;
+  max-width:380px;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);
+}
+.modal h3{margin:0 0 6px;font-size:18px}
+.modal p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+/* RESPONSIVE: TABLET & MOBILE 9:16 */
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .layout{grid-template-columns:1fr}
+  .sponsor-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header{padding:18px 14px 22px}
+  .hero-content{flex-direction:column;align-items:flex-start;gap:14px;margin-top:14px}
+  .gift-box-wrap{flex-direction:row;align-self:flex-start;background:rgba(255,255,255,.08);padding:8px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.15)}
+  .gift-box{width:46px;height:46px}
+  .gift-box svg{width:46px;height:46px}
+  .gift-caption{text-align:left;font-size:12px}
+  main{margin:14px auto;padding:0 12px 38px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .filters{width:100%}
+  .filters .month{flex:1;min-width:120px}
+  .filters .month input,.filters .month select{width:100%}
+  .toolbar-actions{width:100%}
+  .toolbar-actions .btn{flex:1}
+  .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .card{padding:14px;border-radius:15px}
+  .metric{font-size:19px}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .chart-area{justify-content:center;gap:14px}
+  .donut{width:132px;height:132px}
+  .donut::before{width:88px;height:88px}
+  .donut-legend{width:100%;grid-template-columns:1fr 1fr;gap:8px}
+  table{min-width:560px}
+}
+
+/* PRINT / PDF: COMPRIMIDO EN 1 SOLA HOJA A4 */
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  body{background:#fff;font-size:10.5px;line-height:1.3}
+  .no-print,.confetti-layer,.gift-box-wrap,.gift-pill,.contact-bar,form,.actions,.toolbar-actions,.form-actions,.sponsors,.modal-backdrop{display:none!important}
+  header{background:#fff!important;color:#111!important;padding:0 0 6px!important;border-bottom:2px solid #156947}
+  .brand,.creator-anim,.tag,.sub{color:#222!important;animation:none!important;background:none!important;border:0!important;padding:0!important}
+  .hero-content{margin-top:4px!important}
+  h1{font-size:20px!important;margin:2px 0!important}
+  .sub{font-size:10px!important}
+  main{margin:8px auto 0!important;padding:0!important;max-width:100%!important}
+  .grid{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+  .card{box-shadow:none!important;border:1px solid #d4dfd8!important;border-radius:8px!important;padding:8px 10px!important;break-inside:avoid}
+  .metric-label{font-size:9px!important}
+  .metric{font-size:14px!important;margin-top:2px!important}
+  .layout{grid-template-columns:1fr!important;gap:6px!important;margin-top:6px!important}
+  #formCard{display:none!important}
+  .card h2{font-size:12px!important;margin:0 0 6px!important}
+  .chart-area{min-height:auto!important;gap:14px!important;flex-wrap:nowrap!important}
+  .donut{width:86px!important;height:86px!important}
+  .donut::before{width:58px!important;height:58px!important}
+  .donut-center strong{font-size:9px!important}
+  .donut-center span{font-size:8px!important}
+  .donut-legend{display:flex!important;gap:18px!important;font-size:10px!important}
+  .donut-legend b{font-size:12px!important}
+  .divider-chart,.mini-title,.chart-wrap,.legend,#chartNote{display:none!important}
+  .table-card{margin-top:6px!important}
+  .table-scroll{overflow:visible!important}
+  table{min-width:0!important;font-size:9.5px!important}
+  th,td{padding:4px 5px!important}
+  .pill{padding:1px 6px!important;font-size:9px!important}
+  .footer{padding:8px 0 0!important;font-size:9.5px!important;border-top:1px solid #e2e9e4;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="top-bar">
+      <div class="brand-block">
+        <div class="brand">diseño JD Creative Lab</div>
+        <div class="creator-anim">© by Jorge Duarte · 2026</div>
+      </div>
+      <div class="contact-bar">
+        <a class="contact-chip" href="mailto:jduartecabral1970@gmail.com" title="Enviar correo">✉️ jduartecabral1970@gmail.com</a>
+        <a class="contact-chip wa" href="https://wa.me/595992810329" target="_blank" rel="noopener" title="Escribir por WhatsApp">💬 +595 992 810329</a>
+        <div class="tag">EDICIÓN V1 · 2027</div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="gift-pill">🎁 REGALO EXCLUSIVO PARA SUSCRIPTORES</div>
+        <h1>Control de Gastos V1</h1>
+        <p class="sub">Ordená tus ingresos, registrá tus gastos y visualizá tu balance en un solo lugar, optimizado para celular (9:16) y PC.</p>
+      </div>
+      <a class="gift-box-wrap" href="https://www.youtube.com/channel/UCIs5YTBavAsaj7CR85BiSQA" target="_blank" rel="noopener" title="Ir al canal de JD Creative Lab">
+        <div class="gift-box" aria-hidden="true">
+          <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="34" width="56" height="40" rx="6" fill="#c89a3e"/>
+            <rect x="37" y="34" width="10" height="40" fill="#f7e3b0"/>
+            <g class="gift-lid">
+              <rect x="10" y="22" width="64" height="14" rx="4" fill="#dfae4d"/>
+              <rect x="37" y="22" width="10" height="14" fill="#fff2cf"/>
+              <path d="M42 22C34 10 22 10 24 18C26 23 36 22 42 22Z" fill="#e65353"/>
+              <path d="M42 22C50 10 62 10 60 18C58 23 48 22 42 22Z" fill="#ff6b6b"/>
+              <circle cx="42" cy="21" r="4.5" fill="#fff2cf"/>
+            </g>
+          </svg>
+        </div>
+        <span class="gift-caption">¡Regalo del Canal!<br>Suscribite aquí</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar no-print">
+    <div class="filters">
+      <div class="month">
+        <label for="periodMode">Informe</label>
+        <select id="periodMode">
+          <option value="month">Mensual</option>
+          <option value="day">Diario</option>
+          <option value="all">Todo</option>
+        </select>
+      </div>
+      <div class="month" id="monthFilter">
+        <label for="month">Mes</label>
+        <input id="month" type="month">
+      </div>
+      <div class="month" id="dayFilter" hidden>
+        <label for="day">Día</label>
+        <input id="day" type="date">
+      </div>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" id="jumpAddBtn" type="button">+ Agregar movimiento</button>
+      <button class="btn secondary" id="pdfBtn" type="button">📄 Exportar PDF (1 hoja)</button>
+      <a class="btn secondary" id="downloadAppBtn" target="_blank" rel="noopener noreferrer" hidden>⬇️ Descargar aplicación V1</a>
+    </div>
+  </div>
+
+  <section class="grid" aria-label="Resumen del período">
+    <div class="card"><div class="metric-label" id="lblIncome">INGRESOS DEL PERÍODO</div><div class="metric income" id="incomeTotal">Gs. 0</div></div>
+    <div class="card"><div class="metric-label" id="lblExpense">GASTOS DEL PERÍODO</div><div class="metric expense" id="expenseTotal">Gs. 0</div></div>
+    <div class="card"><div class="metric-label" id="lblBalance">BALANCE DEL PERÍODO</div><div class="metric balance" id="balanceTotal">Gs. 0</div></div>
+    <div class="card"><div class="metric-label">MOVIMIENTOS</div><div class="metric" id="countTotal">0</div></div>
+  </section>
+
+  <section class="layout">
+    <div class="card" id="formCard">
+      <h2 id="formHeading">Nuevo movimiento</h2>
+      <form id="entryForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div>
+            <label for="type">Tipo</label>
+            <select id="type" required>
+              <option value="expense">Gasto</option>
+              <option value="income">Ingreso</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Fecha</label>
+            <input id="date" type="date" required>
+          </div>
+          <div class="full">
+            <label for="description">Descripción</label>
+            <input id="description" maxlength="70" placeholder="Ej.: supermercado, salario..." required>
+          </div>
+          <div>
+            <label for="category">Categoría</label>
+            <div class="cat-row">
+              <select id="category" required></select>
+              <button class="btn secondary icon-btn" id="addCatBtn" type="button" title="Crear nueva categoría">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="amount">Importe (Gs.)</label>
+            <input id="amount" type="number" min="1" step="1" placeholder="Ej.: 150000" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="saveEntryBtn" type="submit">+ Agregar movimiento</button>
+          <button class="btn secondary" id="cancelEditBtn" type="button" hidden>Cancelar edición</button>
+          <button class="btn secondary" id="clearBtn" type="button">Limpiar</button>
+        </div>
+      </form>
+      <p class="hint-text">Tus movimientos y categorías personalizadas se guardan en este navegador y dispositivo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Resumen gráfico <span class="pill" id="chartPeriodBadge"></span></h2>
+      <div class="chart-area">
+        <div class="donut" id="donut">
+          <div class="donut-center">
+            <strong id="donutBalance">Gs. 0</strong>
+            <span>Balance</span>
+          </div>
+        </div>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+      <div class="divider-chart"></div>
+      <h3 class="mini-title">Actividad de los últimos seis meses</h3>
+      <div class="chart-wrap" id="chart" aria-label="Gráfico de ingresos y gastos"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#2d9568"></i>Ingresos</span>
+        <span><i class="dot" style="background:#d9625b"></i>Gastos</span>
+      </div>
+      <p id="chartNote" class="hint-text">Comparación de los últimos seis meses respecto al período seleccionado.</p>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-head">
+      <h2 style="margin:0">Movimientos del período</h2>
+      <span class="pill" id="periodLabel"></span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Tipo</th>
+            <th style="text-align:right">Importe</th>
+            <th class="no-print" style="text-align:right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>No hay movimientos registrados en este período.</div>
+  </section>
+
+  <section class="sponsors no-print" aria-label="Patrocinadores">
+    <div class="sponsor-header">
+      <span class="sponsor-gift-badge" aria-hidden="true">🎁</span>
+      <div class="sponsor-title">Patrocinan este regalo</div>
+    </div>
+    <p class="sponsor-subtitle">Gracias al apoyo de estas marcas podés disfrutar de esta herramienta gratuita. ¡Conocé lo que ofrecen!</p>
+    <div class="sponsor-grid">
+      <article class="sponsor-card">
+        <div>
+          <span class="sponsor-card-badge badge-yt">YouTube Oficial</span>
+          <h3>Canal JD Creative Lab</h3>
+          <p>Tutoriales prácticos, herramientas digitales gratuitas, diseño y recursos exclusivos creados para la comunidad.</p>
+        </div>
+        <div>
+          <a class="sponsor-cta" href="https://www.youtube.com/channel/UCIs5YTBavAsaj7CR85BiSQA" target="_blank" rel="noopener noreferrer">Visitar canal y suscribirme →</a>
+          <a class="sponsor-url-text" href="https://www.youtube.com/channel/UCIs5YTBavAsaj7CR85BiSQA" target="_blank" rel="noopener noreferrer">youtube.com/channel/UCIs5YTBavAsaj7CR85BiSQA</a>
+        </div>
+      </article>
+
+      <article class="sponsor-card">
+        <div>
+          <span class="sponsor-card-badge badge-kdv">Consultoría</span>
+          <h3>KDV Consultoría</h3>
+          <p>Servicios profesionales de asesoría contable, administrativa, tributaria y financiera para empresas y emprendedores.</p>
+        </div>
+        <div>
+          <a class="sponsor-cta" href="https://jorge2704.github.io/KDV-Proyectos/" target="_blank" rel="noopener noreferrer">Conocer servicios KDV →</a>
+          <a class="sponsor-url-text" href="https://jorge2704.github.io/KDV-Proyectos/" target="_blank" rel="noopener noreferrer">jorge2704.github.io/KDV-Proyectos/</a>
+        </div>
+      </article>
+
+      <article class="sponsor-card">
+        <div>
+          <span class="sponsor-card-badge badge-tech">Tecnología</span>
+          <h3>ANGHELA TECH</h3>
+          <p>Venta de insumos informáticos, tóners, tintas, impresoras y accesorios para tu oficina o negocio.</p>
+        </div>
+        <div>
+          <a class="sponsor-cta" href="https://jorge2704.github.io/ANGHELA-TECH_Insumos-Inform-ticos/" target="_blank" rel="noopener noreferrer">Ver catálogo ANGHELA TECH →</a>
+          <a class="sponsor-url-text" href="https://jorge2704.github.io/ANGHELA-TECH_Insumos-Inform-ticos/" target="_blank" rel="noopener noreferrer">jorge2704.github.io/ANGHELA-TECH_Insumos-Inform-ticos/</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="footer">
+    diseño JD Creative Lab<br>
+    © by Jorge Duarte · 2026
+    <div class="no-print" id="downloadCount" aria-live="polite">Descargas: consultando GitHub…</div>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="catModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <h3 id="catModalTitle">Nueva categoría</h3>
+    <p id="catModalDesc">Agregá una categoría personalizada para tus movimientos.</p>
+    <label for="newCatInput">Nombre de la categoría</label>
+    <input id="newCatInput" type="text" maxlength="32" placeholder="Ej.: Mascotas, Bonificación..." autocomplete="off">
+    <div class="modal-actions">
+      <button class="btn secondary" id="cancelCatBtn" type="button">Cancelar</button>
+      <button class="btn" id="saveCatBtn" type="button">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+  const DATA_KEY='jd_control_gastos_v1';
+  const CATS_KEY='jd_control_gastos_cats_v2';
+  const $=id=>document.getElementById(id);
+
+  const defaultCats={
+    expense:['Alimentación','Hogar','Transporte','Salud','Educación','Servicios','Compras','Otros'],
+    income:['Salario','Trabajo independiente','Ventas','Otros']
+  };
+
+  let cats=loadCats();
+  let data=loadData();
+
+  function loadData(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(DATA_KEY)||'[]');
+      return Array.isArray(raw)?raw:[];
+    }catch{return []}
+  }
+  function loadCats(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(CATS_KEY)||'null');
+      if(raw&&Array.isArray(raw.expense)&&Array.isArray(raw.income))return raw;
+    }catch{}
+    return {expense:[...defaultCats.expense],income:[...defaultCats.income]};
+  }
+  function saveCats(){localStorage.setItem(CATS_KEY,JSON.stringify(cats))}
+
+  // Serpentina / confeti animado en el hero
+  (function spawnConfetti(){
+    const layer=$('confettiLayer');
+    const colors=['#f1d79a','#ff6b6b','#4fd1c5','#ffffff','#ffd166','#7ae582'];
+    for(let i=0;i<22;i++){
+      const el=document.createElement('span');
+      el.className='confetti'+(i%3===0?' ribbon':'');
+      el.style.left=(Math.random()*100)+'%';
+      el.style.background=colors[i%colors.length];
+      el.style.animationDuration=(4.5+Math.random()*5)+'s';
+      el.style.animationDelay=(Math.random()*4)+'s';
+      layer.appendChild(el);
+    }
+  })();
+
+  const iso=d=>{
+    const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+    return x.toISOString().slice(0,10);
+  };
+  const now=new Date();
+  const today=iso(now);
+  const currentMonth=today.slice(0,7);
+  const money=n=>'Gs. '+Math.round(n).toLocaleString('es-PY');
+  const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  $('month').value=currentMonth;
+  $('day').value=today;
+  $('date').value=today;
+
+  function fillCat(selectedVal){
+    const type=$('type').value;
+    const list=cats[type]||[];
+    if(selectedVal && !list.includes(selectedVal)){
+      list.push(selectedVal);
+      saveCats();
+    }
+    $('category').innerHTML=list.map(x=>`<option value="${safe(x)}">${safe(x)}</option>`).join('');
+    if(selectedVal&&list.includes(selectedVal))$('category').value=selectedVal;
+  }
+
+  function totals(arr){
+    return arr.reduce((t,e)=>(t[e.type]=(t[e.type]||0)+Number(e.amount||0),t),{income:0,expense:0});
+  }
+
+  function filtered(){
+    const m=$('periodMode').value;
+    if(m==='all')return [...data];
+    if(m==='day')return data.filter(e=>e.date===$('day').value);
+    return data.filter(e=>(e.date||'').slice(0,7)===$('month').value);
+  }
+
+  function periodLabelText(){
+    const m=$('periodMode').value;
+    if(m==='all')return 'Todo el historial';
+    if(m==='day')return 'Día '+($('day').value||today);
+    return 'Mes '+($('month').value||currentMonth);
+  }
+
+  function renderDonut(t){
+    const sum=t.income+t.expense;
+    const incPct=sum?Math.round(t.income/sum*100):0;
+    const expPct=sum?100-incPct:0;
+    const deg=sum?(t.income/sum)*360:0;
+    $('donut').style.background=sum
+      ?`conic-gradient(#2d9568 0deg ${deg}deg, #d9625b ${deg}deg 360deg)`
+      :'#e8eeea';
+    $('donutBalance').textContent=money(t.income-t.expense);
+    $('donutLegend').innerHTML=`
+      <div><i class="dot" style="background:#2d9568"></i>Ingresos (${incPct}%)<b>${money(t.income)}</b></div>
+      <div><i class="dot" style="background:#d9625b"></i>Gastos (${expPct}%)<b>${money(t.expense)}</b></div>
+    `;
+  }
+
+  function renderBars(){
+    const mode=$('periodMode').value;
+    const baseStr=mode==='day'?($('day').value||today):($('month').value||currentMonth)+'-01';
+    const base=new Date(baseStr+'T12:00:00');
+    const arr=[];
+    for(let i=5;i>=0;i--){
+      const d=new Date(base.getFullYear(),base.getMonth()-i,1);
+      const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+      const t=totals(data.filter(e=>(e.date||'').slice(0,7)===k));
+      arr.push({label:d.toLocaleDateString('es-PY',{month:'short'}),...t});
+    }
+    const max=Math.max(1,...arr.flatMap(x=>[x.income,x.expense]));
+    $('chart').innerHTML=arr.map(x=>`
+      <div class="bar-group">
+        <div class="bars">
+          <div class="bar in" style="height:${x.income?Math.max(4,x.income/max*100):0}%" title="Ingresos: ${money(x.income)}"></div>
+          <div class="bar out" style="height:${x.expense?Math.max(4,x.expense/max*100):0}%" title="Gastos: ${money(x.expense)}"></div>
+        </div>
+        <div class="bar-label">${safe(x.label)}</div>
+      </div>
+    `).join('');
+  }
+
+  function render(){
+    const list=filtered().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||((b.created||0)-(a.created||0)));
+    const t=totals(list);
+    const bal=t.income-t.expense;
+    const pText=periodLabelText();
+
+    $('incomeTotal').textContent=money(t.income);
+    $('expenseTotal').textContent=money(t.expense);
+    $('balanceTotal').textContent=money(bal);
+    $('balanceTotal').style.color=bal<0?'var(--red)':'var(--green)';
+    $('countTotal').textContent=list.length;
+    $('periodLabel').textContent=pText;
+    $('chartPeriodBadge').textContent=pText;
+
+    const mode=$('periodMode').value;
+    const suffix=mode==='all'?'TOTALES':mode==='day'?'DEL DÍA':'DEL MES';
+    $('lblIncome').textContent='INGRESOS '+suffix;
+    $('lblExpense').textContent='GASTOS '+suffix;
+    $('lblBalance').textContent='BALANCE '+suffix;
+
+    $('rows').innerHTML=list.map(e=>`
+      <tr>
+        <td>${safe(e.date)}</td>
+        <td>${safe(e.description)}</td>
+        <td><span class="pill">${safe(e.category)}</span></td>
+        <td><span class="pill ${e.type==='income'?'in':'out'}">${e.type==='income'?'Ingreso':'Gasto'}</span></td>
+        <td class="amount ${e.type==='income'?'positive':'negative'}">${e.type==='income'?'+':'−'} ${money(e.amount)}</td>
+        <td class="actions no-print">
+          <button class="btn secondary small" type="button" data-edit="${safe(e.id)}">Editar</button>
+          <button class="btn danger small" type="button" data-del="${safe(e.id)}">Borrar</button>
+        </td>
+      </tr>
+    `).join('');
+
+    $('empty').hidden=list.length>0;
+    renderDonut(t);
+    renderBars();
+  }
+
+  function persist(){
+    localStorage.setItem(DATA_KEY,JSON.stringify(data));
+    render();
+  }
+
+  function resetForm(){
+    $('editId').value='';
+    $('formHeading').textContent='Nuevo movimiento';
+    $('saveEntryBtn').textContent='+ Agregar movimiento';
+    $('cancelEditBtn').hidden=true;
+    $('entryForm').reset();
+    $('date').value=today;
+    fillCat();
+  }
+
+  function editEntry(id){
+    const e=data.find(x=>x.id===id);
+    if(!e)return;
+    $('editId').value=e.id;
+    $('type').value=e.type;
+    fillCat(e.category);
+    $('date').value=e.date;
+    $('description').value=e.description;
+    $('amount').value=e.amount;
+    $('formHeading').textContent='Editar movimiento';
+    $('saveEntryBtn').textContent='Guardar cambios';
+    $('cancelEditBtn').hidden=false;
+    $('formCard').scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>$('description').focus(),300);
+  }
+
+  // Modal nueva categoría
+  function openCatModal(){
+    const typeText=$('type').value==='income'?'Ingresos':'Gastos';
+    $('catModalTitle').textContent='Nueva categoría ('+typeText+')';
+    $('catModalDesc').textContent='Agregá una categoría personalizada para '+typeText.toLowerCase()+'.';
+    $('newCatInput').value='';
+    $('catModal').hidden=false;
+    setTimeout(()=>$('newCatInput').focus(),50);
+  }
+  function closeCatModal(){$('catModal').hidden=true}
+  function confirmAddCat(){
+    const name=$('newCatInput').value.trim();
+    if(!name){alert('Escribí un nombre para la categoría.');return}
+    const type=$('type').value;
+    const exists=cats[type].find(c=>c.toLowerCase()===name.toLowerCase());
+    if(exists){
+      $('category').value=exists;
+      closeCatModal();
+      return;
+    }
+    cats[type].push(name);
+    saveCats();
+    fillCat(name);
+    closeCatModal();
+  }
+
+  $('addCatBtn').addEventListener('click',openCatModal);
+  $('cancelCatBtn').addEventListener('click',closeCatModal);
+  $('saveCatBtn').addEventListener('click',confirmAddCat);
+  $('newCatInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();confirmAddCat()}
+    if(e.key==='Escape')closeCatModal();
+  });
+  $('catModal').addEventListener('click',e=>{if(e.target===$('catModal'))closeCatModal()});
+
+  $('jumpAddBtn').addEventListener('click',()=>{
+    resetForm();
+    $('formCard').scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(()=>$('description').focus(),300);
+  });
+
+  $('type').addEventListener('change',()=>fillCat());
+  $('month').addEventListener('change',render);
+  $('day').addEventListener('change',render);
+  $('periodMode').addEventListener('change',()=>{
+    const m=$('periodMode').value;
+    $('monthFilter').hidden=m!=='month';
+    $('dayFilter').hidden=m!=='day';
+    render();
+  });
+
+  $('clearBtn').addEventListener('click',resetForm);
+  $('cancelEditBtn').addEventListener('click',resetForm);
+
+  $('entryForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const amount=Number($('amount').value);
+    const desc=$('description').value.trim();
+    const date=$('date').value;
+    if(!desc||!date||!Number.isSafeInteger(amount)||amount<=0){
+      alert('Completá los campos e ingresá un importe entero mayor que cero.');
+      return;
+    }
+    const existingId=$('editId').value;
+    const idx=existingId?data.findIndex(x=>x.id===existingId):-1;
+    const obj={
+      id:idx>=0?existingId:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+      type:$('type').value,
+      date,
+      description:desc,
+      category:$('category').value,
+      amount,
+      created:idx>=0?(data[idx].created||Date.now()):Date.now()
+    };
+    if(idx>=0)data[idx]=obj;
+    else data.push(obj);
+    persist();
+    resetForm();
+  });
+
+  $('rows').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-edit]');
+    const del=e.target.closest('[data-del]');
+    if(ed)editEntry(ed.dataset.edit);
+    if(del&&confirm('¿Borrar este movimiento?')){
+      data=data.filter(x=>x.id!==del.dataset.del);
+      if($('editId').value===del.dataset.del)resetForm();
+      persist();
+    }
+  });
+
+  $('pdfBtn').addEventListener('click',()=>{
+    if(!filtered().length&&!confirm('No hay movimientos en este período. ¿Generar informe vacío?'))return;
+    const m=$('periodMode').value;
+    const suffix=m==='day'?$('day').value:m==='month'?$('month').value:'todo';
+    document.title='Control-de-Gastos-'+m+'-'+suffix;
+    window.print();
+  });
+
+  async function loadDownloadCount(){
+    const countLabel=$('downloadCount');
+    const downloadButton=$('downloadAppBtn');
+    try{
+      const response=await fetch('https://api.github.com/repos/Jorge2704/Control_Gastos_V1/releases/latest',{
+        headers:{Accept:'application/vnd.github+json'}
+      });
+      if(response.status===404){
+        countLabel.textContent='Descargas: pendiente de publicar el Release V1.';
+        return;
+      }
+      if(!response.ok)throw new Error(`GitHub API respondió ${response.status}.`);
+      const release=await response.json();
+      const asset=release.assets.find(item=>item.name==='Control_Gastos_V1.html');
+      if(!asset){
+        countLabel.textContent='Descargas: falta publicar Control_Gastos_V1.html en el Release.';
+        return;
+      }
+      countLabel.textContent=`Descargas de la aplicación: ${new Intl.NumberFormat('es').format(asset.download_count)}`;
+      downloadButton.href=asset.browser_download_url;
+      downloadButton.hidden=false;
+    }catch(error){
+      countLabel.textContent='Conteo de descargas no disponible.';
+      console.error('No se pudo cargar el conteo de descargas de GitHub.',error);
+    }
+  }
+
+  fillCat();
+  render();
+  loadDownloadCount();
+})();
+</script>
+</body>
+</html>
